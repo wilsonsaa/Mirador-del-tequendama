@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamping El Mirador del Tequendama</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE MARCA --- */
+        :root {
+            /* Conversión aproximada de tu CMYK (11, 24, 100, 34) a Hex y degradados */
+            --color-gold-dark: #8a7308;
+            --color-gold-main: #bfa328;
+            /* Tono dorado principal */
+            --color-gold-light: #e6c845;
+            --color-black: #111111;
+            --color-white: #ffffff;
+            --font-title: 'Zodiak', 'Playfair Display', serif;
+            /* Fuente Zodiak  */
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-black);
+            font-family: var(--font-body);
+            color: var(--color-white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-title);
+        }
+
+        /* --- BOTONES DORADOS (Efecto Lujo) --- */
+        .btn-gold {
+            background: linear-gradient(45deg, var(--color-gold-dark), var(--color-gold-main), var(--color-gold-light));
+            color: var(--color-black);
+            padding: 12px 25px;
+            border: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(191, 163, 40, 0.5);
+        }
+
+        /* --- NAVEGACIÓN (Sticky) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            /* Fondo semi-transparente */
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--color-gold-dark);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--color-gold-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold-main);
+        }
+
+        /* Botón de reserva siempre visible  */
+        .nav-cta {
+            display: block;
+        }
+
+        /* --- HERO SECTION (Portada) --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Simulación de Video de Fondo [cite: 45] */
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.6;
+            /* Oscurecer video para leer texto */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9));
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--color-white);
+        }
+
+        .hero-content h1 span {
+            color: var(--color-gold-main);
+            /* Destacar palabras clave */
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- BÚSQUEDA RÁPIDA (Flotante)  --- */
+        .booking-bar {
+            background: var(--color-white);
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .booking-input {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 3px;
+            color: #333;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Menú hamburguesa pendiente */
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .booking-bar {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .booking-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Mirador del Tequendama</div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">El Glamping</a>
+            <a href="#">Servicios</a>
+            <a href="#">Blog</a>
+        </div>
+        <a href="#" class="btn-gold nav-cta">Reservar Ahora</a>
+    </nav>
+
+    <header class="hero">
+        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=1920&auto=format&fit=crop"
+            alt="Fondo Glamping" class="hero-video-bg">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Vive una experiencia <span>inolvidable</span> en la Naturaleza<br>con todo el lujo que mereces</h1>
+
+            <p>Escapadas románticas, jacuzzis privados y la mejor vista del Tequendama.</p>
+
+            <div class="booking-bar">
+                <input type="date" class="booking-input" placeholder="Llegada">
+                <input type="date" class="booking-input" placeholder="Salida">
+                <select class="booking-input">
+                    <option>2 Huéspedes</option>
+                    <option>Pareja + Mascota</option>
+                </select>
+                <button class="btn-gold">Buscar Disponibilidad</button>
+            </div>
+        </div>
+    </header>
+
+</body>
+<style>
+    /* --- ESTILOS SECCIÓN ALOJAMIENTO Y SERVICIOS --- */
+    .section-padding {
+        padding: 80px 20px;
+    }
+
+    .bg-dark {
+        background-color: var(--color-black);
+        position: relative;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: var(--color-gold-main);
+    }
+
+    .section-subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        margin-bottom: 50px;
+        color: #ccc;
+        font-weight: 300;
+    }
+
+    /* --- TARJETAS DE ALOJAMIENTO (GLAMPING VS CABAÑA) --- */
+    .accommodation-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto 80px auto;
+    }
+
+    .room-card {
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        position: relative;
+    }
+
+    .room-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--color-gold-main);
+        /* Borde dorado al pasar mouse */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .room-image {
+        width: 100%;
+        height: 250px;
+        background-color: #333;
+        /* Placeholder para imagen */
+        object-fit: cover;
+    }
+
+    .room-details {
+        padding: 25px;
+    }
+
+    .room-title {
+        font-family: var(--font-title);
+        font-size: 1.8rem;
+        color: var(--color-white);
+        margin-bottom: 10px;
+    }
+
+    .room-price {
+        font-size: 1.2rem;
+        color: var(--color-gold-light);
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .room-features ul {
+        list-style: none;
+        margin-bottom: 25px;
+    }
+
+    .room-features li {
+        margin-bottom: 8px;
+        color: #bbb;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Simulación de viñeta dorada */
+    .room-features li::before {
+        content: "•";
+        color: var(--color-gold-main);
+        font-size: 1.5rem;
+        margin-right: 10px;
+        line-height: 0;
+    }
+
+    /* --- SERVICIOS INCLUIDOS (ICONOS) --- */
+    .services-included {
+        background-color: #f4f4f4;
+        /* Fondo claro para contraste */
+        color: var(--color-black);
+        padding: 60px 20px;
+        margin-top: 50px;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .service-item {
+        padding: 20px;
+    }
+
+    .service-icon {
+        font-size: 2rem;
+        color: var(--color-gold-dark);
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .service-name {
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+    /* --- ADICIONALES (CENA, SPA, ETC) --- */
+    .extras-section {
+        padding: 80px 20px;
+        background: linear-gradient(to bottom, #111, #1a1a1a);
+    }
+
+    .extras-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .extra-card {
+        background: transparent;
+        border: 1px solid var(--color-gold-dark);
+        padding: 30px;
+        width: 300px;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .extra-card h4 {
+        color: var(--color-gold-main);
+        font-family: var(--font-title);
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+</style>
+
+<section class="section-padding bg-dark" id="alojamiento">
+    <h2 class="section-title">Nuestros Espacios</h2>
+    <p class="section-subtitle">Elige tu refugio ideal en el Mirador del Tequendama</p>
+
+    <div class="accommodation-grid">
+        <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80"
+                alt="Glamping Dome" class="room-image">
+            <div class="room-details">
+                <h3 class="room-title">Glamping Domo Deluxe</h3>
+                <p class="room-price">Desde $XXX.XXX / Noche</p>
+                <div class="room-features">
+                    <ul>
+                        <li>Vista panorámica al Tequendama</li>
+                        <li>Jacuzzi Interno privado</li>
+                        <li>Malla catamarán</li>
+                        <li>Desayuno incluido</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn-gold" style="width:100%; text-align:center;">Ver Disponibilidad</a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80"
+                alt="Cabaña de Lujo" class="room-image">
+            <div class="room-details">
+                <h3 class="room-title">Cabaña Presidencial</h3>
+                <span
+                    style="background:var(--color-gold-main); color:black; padding:2px 8px; font-size:0.7rem; border-radius:3px; font-weight:bold;">NUEVO</span>
+                <p class="room-price">Desde $XXX.XXX / Noche</p>
+                <div class="room-features">
+                    <ul>
+                        <li>Privacidad total</li>
+                        <li>Fogata privada</li>
+                        <li>Cocina equipada</li>
+                        <li>Decoración especial incluida</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn-gold" style="width:100%; text-align:center;">Ver Disponibilidad</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="services-included">
+    <h2 class="section-title" style="color: var(--color-black);">Experiencia Todo Incluido</h2>
+    <p class="section-subtitle" style="color: #555;">Diseñado para que no te preocupes por nada </p>
+
+    <div class="services-grid">
+        <div class="service-item">
+            <span class="service-icon">🛁</span>
+            <span class="service-name">Jacuzzi Interno</span>
+        </div>
+        <div class="service-item">
+            <span class="service-icon">🔥</span>
+            <span class="service-name">Fogata Privada</span>
+        </div>
+        <div class="service-item">
+            <span class="service-icon">🍳</span>
+            <span class="service-name">Desayuno Gourmet</span>
+        </div>
+        <div class="service-item">
+            <span class="service-icon">🍷</span>
+            <span class="service-name">Decoración Especial</span>
+        </div>
+    </div>
+</section>
+
+<section class="extras-section">
+    <h2 class="section-title">Eleva tu Experiencia</h2>
+    <p class="section-subtitle">Servicios adicionales para una velada perfecta </p>
+
+    <div class="extras-grid">
+        <div class="extra-card">
+            <h4>Cena Romántica</h4>
+            <p style="color:#aaa; margin-bottom:15px;">Menú a la carta servido en tu terraza privada bajo las estrellas.
+            </p>
+            <a href="#" style="color:var(--color-gold-main); text-decoration:none;">Ver Menú &rarr;</a>
+        </div>
+        <div class="extra-card">
+            <h4>Spa & Masajes</h4>
+            <p style="color:#aaa; margin-bottom:15px;">Relajación total con nuestros expertos en bienestar.</p>
+            <a href="#" style="color:var(--color-gold-main); text-decoration:none;">Ver Paquetes &rarr;</a>
+        </div>
+        <div class="extra-card">
+            <h4>Ecoturismo</h4>
+            <p style="color:#aaa; margin-bottom:15px;">Caminatas guiadas por senderos naturales y cascadas.</p>
+            <a href="#" style="color:var(--color-gold-main); text-decoration:none;">Ver Rutas &rarr;</a>
+        </div>
+    </div>
+</section>
+<style>
+    /* --- ESTILOS GALERÍA Y TESTIMONIOS --- */
+    .social-proof-section {
+        background-color: #0a0a0a;
+        /* Negro profundo */
+        padding: 80px 20px;
+        color: var(--color-white);
+    }
+
+    /* --- GALERÍA ESTILO "MASONRY" (Muro de fotos) --- */
+    .gallery-container {
+        max-width: 1200px;
+        margin: 0 auto 80px auto;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-auto-rows: 250px;
+        gap: 15px;
+    }
+
+    /* Hacemos que algunos elementos ocupen más espacio para dinamismo */
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* Elementos destacados (doble tamaño) */
+    .gallery-item.wide {
+        grid-column: span 2;
+    }
+
+    .gallery-item.tall {
+        grid-row: span 2;
+    }
+
+    .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover .gallery-img {
+        transform: scale(1.1);
+        /* Efecto Zoom suave */
+    }
+
+    /* Overlay con icono de instagram/play al pasar el mouse */
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-icon {
+        color: var(--color-gold-main);
+        font-size: 2rem;
+    }
+
+    /* --- SECCIÓN VIDEO TESTIMONIOS --- */
+    .testimonials-wrapper {
+        text-align: center;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .video-grid {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        /* Scroll horizontal en móviles */
+        padding-bottom: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .video-card {
+        background: #151515;
+        border: 1px solid var(--color-gold-dark);
+        border-radius: 10px;
+        width: 300px;
+        overflow: hidden;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .video-thumbnail {
+        width: 100%;
+        height: 400px;
+        /* Formato vertical tipo TikTok/Reels */
+        background-color: #333;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .play-btn {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+        border: 1px solid var(--color-white);
+        font-size: 1.5rem;
+    }
+
+    .client-info {
+        padding: 15px;
+        text-align: left;
+    }
+
+    .client-name {
+        color: var(--color-gold-main);
+        font-weight: bold;
+        font-family: var(--font-title);
+    }
+
+    .client-quote {
+        font-size: 0.9rem;
+        color: #ccc;
+        font-style: italic;
+        margin-top: 5px;
+    }
+
+    /* --- BOTÓN SUBIR FOTOS (CTA) --- */
+    .upload-cta {
+        margin-top: 60px;
+        background: linear-gradient(to right, #1a1a1a, #222);
+        padding: 40px;
+        border-radius: 10px;
+        border-left: 5px solid var(--color-gold-main);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .upload-text h3 {
+        font-family: var(--font-title);
+        font-size: 1.8rem;
+        color: var(--color-white);
+    }
+
+    @media (max-width: 768px) {
+
+        .gallery-item.wide,
+        .gallery-item.tall {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .upload-cta {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .video-grid {
+            justify-content: flex-start;
+        }
+
+        /* Scroll en móvil */
+    }
+</style>
+
+<section class="social-proof-section" id="galeria">
+    <h2 class="section-title">Momentos Inolvidables</h2>
+    <p class="section-subtitle">Así viven nuestros huéspedes la magia del Mirador</p>
+
+    <div class="gallery-container">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80"
+                    alt="Pareja en jacuzzi" class="gallery-img">
+                <div class="gallery-overlay"><span class="gallery-icon">📷</span></div>
+            </div>
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80"
+                    alt="Vista Panorámica" class="gallery-img">
+                <div class="gallery-overlay"><span class="gallery-icon">📷</span></div>
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80"
+                    alt="Decoración Romántica" class="gallery-img">
+                <div class="gallery-overlay"><span class="gallery-icon">❤️</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1499363536502-87642509e31b?auto=format&fit=crop&w=600&q=80"
+                    alt="Fogata" class="gallery-img">
+                <div class="gallery-overlay"><span class="gallery-icon">🔥</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80"
+                    alt="Detalle Lujo" class="gallery-img">
+                <div class="gallery-overlay"><span class="gallery-icon">✨</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials-wrapper">
+        <h2 class="section-title" style="font-size: 2rem;">Historias Reales</h2>
+        <p class="section-subtitle">Parejas que ya vivieron la experiencia</p>
+
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="play-btn">▶</div>
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=300&q=60"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.6; z-index:-1;"
+                        alt="Pareja Testimonio">
+                </div>
+                <div class="client-info">
+                    <div class="client-name">Camila & Juan</div>
+                    <div class="client-quote">"La mejor noche de nuestras vidas. La decoración fue increíble..." ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="play-btn">▶</div>
+                    <img src="https://images.unsplash.com/photo-1621600411688-4be93cd68504?auto=format&fit=crop&w=300&q=60"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.6; z-index:-1;"
+                        alt="Pareja Testimonio 2">
+                </div>
+                <div class="client-info">
+                    <div class="client-name">Aniversario de Bodas</div>
+                    <div class="client-quote">"El jacuzzi privado con esa vista no tiene precio. Volveremos." ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card" style="border-color: var(--color-white);">
+                <div class="video-thumbnail">
+                    <div class="play-btn">▶</div>
+                    <p style="z-index:1; font-weight:bold;">Consejo del CEO</p>
+                </div>
+                <div class="client-info">
+                    <div class="client-name">Tips para tu noche</div>
+                    <div class="client-quote">Nuestro CEO te cuenta cómo aprovechar al máximo tu estadía.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-cta">
+            <div class="upload-text">
+                <h3>¿Tienes recuerdos increíbles aquí?</h3>
+                <p style="color:#aaa;">Comparte tus mejores fotos y videos con nosotros. Si los publicamos, ¡ganas un
+                    descuento en tu próxima visita!</p>
+            </div>
+            <button class="btn-gold">Subir mis Fotos/Videos 📤</button>
+        </div>
+    </div>
+</section>
+<style>
+    /* --- SECCIÓN BLOG (SEO) --- */
+    .blog-section {
+        background-color: #111;
+        padding: 80px 20px;
+        border-top: 1px solid #333;
+    }
+
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .blog-card {
+        background: #000;
+        border-bottom: 3px solid transparent;
+        transition: 0.3s;
+    }
+
+    .blog-card:hover {
+        border-bottom-color: var(--color-gold-main);
+        transform: translateY(-5px);
+    }
+
+    .blog-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        filter: grayscale(40%);
+        transition: 0.3s;
+    }
+
+    .blog-card:hover .blog-img {
+        filter: grayscale(0%);
+    }
+
+    .blog-content {
+        padding: 20px;
+    }
+
+    .blog-title {
+        font-family: var(--font-title);
+        font-size: 1.4rem;
+        color: var(--color-white);
+        margin-bottom: 10px;
+    }
+
+    .blog-excerpt {
+        color: #aaa;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .read-more {
+        color: var(--color-gold-main);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    /* --- FOOTER & UBICACIÓN --- */
+    footer {
+        background-color: #000;
+        color: #fff;
+        padding: 60px 20px 20px 20px;
+        border-top: 5px solid var(--color-gold-dark);
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto 60px auto;
+    }
+
+    .footer-col h3 {
+        font-family: var(--font-title);
+        color: var(--color-gold-main);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+
+    .footer-col p,
+    .footer-col li {
+        color: #bbb;
+        margin-bottom: 10px;
+        line-height: 1.6;
+        list-style: none;
+    }
+
+    .footer-col ul {
+        padding: 0;
+    }
+
+    .footer-col a {
+        color: #bbb;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .footer-col a:hover {
+        color: var(--color-gold-main);
+    }
+
+    /* Mapa Embed Styling */
+    .map-container iframe {
+        width: 100%;
+        height: 250px;
+        border: 1px solid #333;
+        filter: invert(90%) hue-rotate(180deg);
+        /* Truco CSS para mapa oscuro */
+    }
+
+    /* Formulario Footer */
+    .footer-form input,
+    .footer-form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #222;
+        border: 1px solid #444;
+        color: #fff;
+        border-radius: 4px;
+    }
+
+    .copyright {
+        text-align: center;
+        border-top: 1px solid #333;
+        padding-top: 20px;
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    /* --- BOTONES FLOTANTES (Sticky) --- */
+    .floating-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 1000;
+    }
+
+    .float-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .float-btn:hover {
+        transform: scale(1.1);
+    }
+
+    .whatsapp-btn {
+        background-color: #25D366;
+    }
+
+    .chat-btn {
+        background-color: var(--color-gold-main);
+        color: #000;
+    }
+</style>
+
+<section class="blog-section" id="blog">
+    <h2 class="section-title">Diario de Viaje</h2>
+    <p class="section-subtitle">Inspiración para tu próxima escapada</p>
+
+    <div class="blog-grid">
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=400&q=80"
+                alt="Boda Romántica" class="blog-img">
+            <div class="blog-content">
+                <h3 class="blog-title">Mejores escapadas románticas desde Bogotá</h3>
+                <p class="blog-excerpt">Descubre por qué el Tequendama es el destino predilecto para parejas que buscan
+                    desconexión total a solo horas de la capital.</p>
+                <a href="#" class="read-more">Leer Artículo &rarr;</a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1533630762316-64c8d55eb90d?auto=format&fit=crop&w=400&q=80"
+                alt="Actividades La Mesa" class="blog-img">
+            <div class="blog-content">
+                <h3 class="blog-title">Qué hacer en La Mesa: Guía de Actividades</h3>
+                <p class="blog-excerpt">Más allá del Glamping: Caminatas ecológicas, rutas del café y los mejores
+                    miradores de la región.</p>
+                <a href="#" class="read-more">Leer Artículo &rarr;</a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1529154691717-3306083d869e?auto=format&fit=crop&w=400&q=80"
+                alt="Consejos Noche Perfecta" class="blog-img">
+            <div class="blog-content">
+                <h3 class="blog-title">5 Consejos para una noche perfecta</h3>
+                <p class="blog-excerpt">Desde la elección del vino hasta la playlist ideal. Prepara tu velada
+                    inolvidable con nuestros tips de experto.</p>
+                <a href="#" class="read-more">Leer Artículo &rarr;</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<footer id="contacto">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h3>EL MIRADOR</h3>
+            <p>Nuestra misión es crear experiencias memorables, reforzando nuestra posición en el corazón de nuestros
+                huéspedes con un servicio de lujo y naturaleza[cite: 59].</p>
+            <div style="margin-top: 20px;">
+                <a href="#" style="margin-right:10px; font-size:1.5rem;">📷</a> <a href="#"
+                    style="margin-right:10px; font-size:1.5rem;">📘</a> <a href="#" style="font-size:1.5rem;">🎵</a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Ubicación</h3>
+            <p>📍 Vía El Colegio - La Mesa, Cundinamarca</p>
+            <p>🚗 <strong>Transporte:</strong> Acceso fácil en vehículo particular o transporte intermunicipal desde
+                Bogotá.</p>
+
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.6!2d-74.4!3d4.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM!5e0!3m2!1ses!2sco!4v1600000000000!5m2!1ses!2sco"
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <p style="font-size:0.8rem; margin-top:5px;"><a href="#" target="_blank">Ver indicaciones en Google Maps
+                    &rarr;</a></p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Escríbenos</h3>
+            <form class="footer-form">
+                <input type="text" placeholder="Nombre" required>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <textarea rows="3" placeholder="¿Preguntas o Peticiones Especiales?"></textarea>
+                <button type="submit" class="btn-gold" style="width:100%; border-radius:4px;">Enviar Mensaje</button>
+            </form>
+            <p style="font-size:0.8rem; margin-top:10px;">
+                📞 Reservas: +57 300 123 4567<br>
+                ✉️ info@miradordeltequendama.com
+            </p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        &copy; 2024 Glamping El Mirador del Tequendama. Todos los derechos reservados.
+    </div>
+</footer>
+
+<div class="floating-buttons">
+    <div class="float-btn chat-btn" title="Asistente Virtual">
+        🤖
+    </div>
+    <a href="https://wa.me/573000000000" class="float-btn whatsapp-btn" title="Contactar por WhatsApp">
+        💬
+    </a>
+</div>
+
+</html>
